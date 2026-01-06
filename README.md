@@ -57,7 +57,24 @@ This breakthrough is driven by an innovative data engine that has automatically 
 
 ## Installation
 
-### Prerequisites
+### Docker Installation (Recommended)
+
+The easiest way to run SAM3 is using Docker with GPU support. See **[DOCKER.md](DOCKER.md)** for detailed instructions.
+
+**Quick start:**
+```bash
+# Set your HuggingFace token
+echo "HF_TOKEN=your_token_here" > .env
+
+# Build and run
+docker-compose up
+```
+
+Access the Gradio interface at `http://localhost:7860`
+
+### Manual Installation
+
+#### Prerequisites
 
 - Python 3.12 or higher
 - PyTorch 2.7 or higher

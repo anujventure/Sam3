@@ -1,0 +1,49 @@
+services:
+  sam3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sam3:latest
+    container_name: sam3-app
+    
+    # Enable GPU access (requires NVIDIA Container Toolkit)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    
+    ports:
+      - "7860:7860"
+    
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      # Set your HuggingFace token here or in a .env file
+      # Get token from: https://huggingface.co/settings/tokens
+      # - HF_TOKEN=your_token_here
+    
+    # Volume mounts for persistence
+    volumes:
+      # Model cache - persists downloaded SAM3 models (~3GB+)
+      - sam3-models:/app/models
+      # Temporary files for video processing
+      - sam3-temp:/app/temp_videos
+      - sam3-video-temp:/app/temp_video
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Increase shared memory size for PyTorch (important for large models)
+    shm_size: '40gb'
+
+# Named volumes for data persistence
+volumes:
+  sam3-models:
+    driver: local
+  sam3-temp:
+    driver: local
+  sam3-video-temp:
+    driver: local
